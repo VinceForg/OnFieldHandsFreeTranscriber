@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+# Training data (Speech Commands is 2.3 GB; recordings stay local)
+ai_pipeline/data/
+*.part
+*.tar.gz
+# Vivado build output (sources live in fpga/rtl)
+*.cache/
+*.hw/
+*.ip_user_files/
+*.runs/
+*.sim/
+.Xil/
+*.jou
+*.log
+*.str

@@ -1,0 +1,98 @@
+{
+  "labels": [
+    "silence",
+    "unknown",
+    "keyword"
+  ],
+  "feature": {
+    "offset": -7.0,
+    "shift": 2,
+    "offset_q": -28,
+    "sample_rate": 16000,
+    "clip_samples": 16000,
+    "fft_size": 512,
+    "hop": 320,
+    "n_mels": 32,
+    "fmin_hz": 20.0,
+    "fmax_hz": 7600.0,
+    "log_eps": 9.313225746154785e-10,
+    "window_bits": 15,
+    "melfb_bits": 16
+  },
+  "model": {
+    "channels": [
+      8,
+      16,
+      32,
+      32
+    ],
+    "pool_after": [
+      true,
+      true,
+      true,
+      false
+    ]
+  },
+  "trigger": {
+    "infer_every_hops": 5,
+    "window": 4,
+    "k_required": 3,
+    "margin_real": 1.0,
+    "refractory": 15,
+    "pulse_ms": 10,
+    "margin_int": 97203
+  },
+  "scales": {
+    "act": [
+      0.07642143964767456,
+      0.08377983421087265,
+      0.05871795862913132,
+      0.06682677567005157
+    ],
+    "logit_per_int": 1.0287847348690969e-05
+  },
+  "files": [
+    "conv1_w",
+    "conv1_b",
+    "conv1_m",
+    "conv1_s",
+    "conv2_w",
+    "conv2_b",
+    "conv2_m",
+    "conv2_s",
+    "conv3_w",
+    "conv3_b",
+    "conv3_m",
+    "conv3_s",
+    "conv4_w",
+    "conv4_b",
+    "conv4_m",
+    "conv4_s",
+    "fc_w",
+    "fc_b",
+    "hann_q15",
+    "melfb_q16"
+  ],
+  "summary": "conv1: 49x32x1 -> 49x32x8  params 80  M range [18006, 31892] S range [22, 25]\n  pool -> 24x16x8\nconv2: 24x16x8 -> 24x16x16  params 1168  M range [18913, 32292] S range [22, 25]\n  pool -> 12x8x16\nconv3: 12x8x16 -> 12x8x32  params 4640  M range [16542, 32615] S range [22, 24]\n  pool -> 6x4x32\nconv4: 6x4x32 -> 6x4x32  params 9248  M range [16577, 31068] S range [23, 24]\ngap(sum 6x4) -> 32;  fc 32 -> 3\nweights 15144 x int8 = 15144 B, biases 91 x int32 = 364 B, MACs/inference 1,218,912\nmargin_int 97203 (= 1.000 real logit units)",
+  "keyword": "marvin",
+  "val_metrics": {
+    "val_acc": 0.9717114568599717,
+    "confusion": [
+      [
+        96,
+        5,
+        0
+      ],
+      [
+        0,
+        400,
+        4
+      ],
+      [
+        0,
+        11,
+        191
+      ]
+    ]
+  }
+}

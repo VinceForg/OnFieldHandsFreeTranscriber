@@ -1,0 +1,3 @@
+numpy>=1.24
+torch>=2.1        # training only (train.py, model.py, export --checkpoint)
+pytest>=7
